@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Nail Disease Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+
+<nav class="navbar solid">
+    <div class="logo">NAIL DISEASE DETECTION</div>
+    <div class="menu">
+        <a href="/">HOME</a>
+        <a href="/about">ABOUT</a>
+        <a href="/nail">NAIL</a>
+        <a href="#" class="search-icon"><i class="fas fa-search"></i></a>
+    </div>
+</nav>
+
+<main class="page-content about-section">
+    <div class="about-container">
+        <div class="about-image">
+            <img src="{{ url_for('static', filename='123.jpg') }}" alt="Doctor">
+        </div>
+        <div class="about-text">
+            <h2>ABOUT US</h2>
+            <p>
+                Early detection of diseases plays a crucial role in improving healthcare outcomes. Human nails often reflect underlying health conditions, and changes in nail color, texture, or structure can indicate the presence of various diseases at an early stage.
+
+This project, Nail Disease Detection, is a deep learning–based web application designed to assist in the early diagnosis of nail-related diseases using image analysis. The system uses a Convolutional Neural Network (CNN) with VGG16 transfer learning to analyze nail images and classify them into different disease categories.
+
+The application allows users to upload a nail image through a simple web interface. The uploaded image is processed and analyzed by the trained deep learning model, and the predicted nail disease is displayed on the screen. This approach helps in reducing manual diagnosis effort and supports timely medical consultation.
+            </p>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-box">
+            <h4>Reach at</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Location</p>
+            <p><i class="fas fa-phone"></i> Call +91 1234567890</p>
+            <p><i class="fas fa-envelope"></i> demo@gmail.com</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-box">
+            <h4>About</h4>
+            <p>Health systems are often bogged down with various technical and non-technical issues that can interfere with our mission to provide state-of-art diagnostic services.</p>
+        </div>
+
+        <div class="footer-box">
+            <h4>Links</h4>
+            <p><a href="/">Home</a></p>
+            <p><a href="/about">About</a></p>
+            <p><a href="/nail">Nail</a></p>
+        </div>
+
+        <div class="footer-box">
+            <h4>Newsletter</h4>
+            <input type="email" placeholder="Enter your email">
+            <button class="btn-subscribe">Subscribe</button>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

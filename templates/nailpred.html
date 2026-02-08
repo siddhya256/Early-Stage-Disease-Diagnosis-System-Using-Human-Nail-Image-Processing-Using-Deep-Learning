@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Nail Disease</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+
+<nav class="navbar solid">
+    <div class="logo">NAIL DISEASE PREDICTION</div>
+    <div class="menu">
+        <a href="/">HOME</a>
+        <a href="/about">ABOUT</a>
+        <a href="/nail">NAIL</a>
+        <a href="#" class="search-icon"><i class="fas fa-search"></i></a>
+    </div>
+</nav>
+
+<main class="page-content prediction-section">
+    <h2>NAIL DISEASE PREDICTION</h2>
+
+    <div class="prediction-form-container">
+        <form action="/predict_result" method="POST" enctype="multipart/form-data" class="prediction-form">
+            <div class="file-upload-area">
+                <label for="file-input" class="file-label">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Choose File</span>
+                    <input type="file" name="file" id="file-input" required accept="image/*">
+                </label>
+                <p class="file-info">or drag and drop your nail image here</p>
+            </div>
+            <button type="submit" class="btn btn-predict">Submit</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="prediction-result">
+                <h3>Prediction Result</h3>
+                <div class="result-box">
+                    <p>{{ prediction_text }}</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-box">
+            <h4>Reach at</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Location</p>
+            <p><i class="fas fa-phone"></i> Call +91 1234567890</p>
+            <p><i class="fas fa-envelope"></i> demo@gmail.com</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-box">
+            <h4>About</h4>
+            <p>Health systems are often bogged down with various technical and non-technical issues that can interfere with our mission to provide state-of-art diagnostic services.</p>
+        </div>
+
+        <div class="footer-box">
+            <h4>Links</h4>
+            <p><a href="/">Home</a></p>
+            <p><a href="/about">About</a></p>
+            <p><a href="/nail">Nail</a></p>
+        </div>
+
+        <div class="footer-box">
+            <h4>Newsletter</h4>
+            <input type="email" placeholder="Enter your email">
+            <button class="btn-subscribe">Subscribe</button>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const fileInput = document.getElementById('file-input');
+    const fileLabel = document.querySelector('.file-label');
+
+    // Drag and drop functionality
+    fileLabel.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        fileLabel.style.backgroundColor = '#48c9b0';
+    });
+
+    fileLabel.addEventListener('dragleave', () => {
+        fileLabel.style.backgroundColor = 'transparent';
+    });
+
+    fileLabel.addEventListener('drop', (e) => {
+        e.preventDefault();
+        fileLabel.style.backgroundColor = 'transparent';
+        if (e.dataTransfer.files.length) {
+            fileInput.files = e.dataTransfer.files;
+        }
+    });
+</script>
+
+</body>
+</html>

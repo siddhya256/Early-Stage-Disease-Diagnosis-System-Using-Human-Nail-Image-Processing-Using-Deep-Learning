@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nail Disease Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+
+<nav class="navbar transparent">
+    <div class="logo">NAIL DISEASE DETECTION</div>
+    <div class="menu">
+        <a href="/">HOME</a>
+        <a href="/about">ABOUT</a>
+        <a href="/nail">NAIL</a>
+        <a href="#" class="search-icon"><i class="fas fa-search"></i></a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-left">
+        <h1>NAIL DISEASE DETECTION</h1>
+        <p>
+            Early stage nail disease diagnosis using Deep Learning (VGG16).
+            This system helps in identifying nail-related health issues using image analysis.
+        </p>
+    </div>
+
+    <div class="hero-right">
+        <img src="{{ url_for('static', filename='789.jpg') }}" alt="Doctor">
+    </div>
+
+    <div class="wave"></div>
+</section>
+
+<section class="models">
+    <h2>MODELS EMPLOYED FOR THE PROJECT</h2>
+    <p class="subtitle">Transfer Learning Models</p>
+
+    <div class="model-container">
+        <div class="model-card">
+            <div class="circle"></div>
+            <h4>VGG16</h4>
+            <p>CNN for image classification. VGG16 (Visual Geometry Group) uses 16 convolutional layers for precise feature extraction, suitable for biomedical images, plant, and more analysis.</p>
+        </div>
+        <div class="model-card">
+            <div class="circle"></div>
+            <h4>RESNET50</h4>
+            <p>Residual learning model. ResNet50 learns residual functions with reference to layer inputs, enabling training of very deep neural networks with improved accuracy and faster convergence.</p>
+        </div>
+        <div class="model-card">
+            <div class="circle"></div>
+            <h4>INCEPTIONV3</h4>
+            <p>Multi-scale feature extractor. Inception V3 layers across multiple dimensions for intelligent feature extraction, useful for high-resolution imagery such as biomedical images, plant, and more analysis.</p>
+        </div>
+        <div class="model-card">
+            <div class="circle"></div>
+            <h4>XCEPTION</h4>
+            <p>Depthwise separable CNN. Xception achieves a 71.4% top-5 accuracy score. The pre-trained model can classify such as biomedical, images, plant, and more analysis.</p>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-box">
+            <h4>Reach at</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Location</p>
+            <p><i class="fas fa-phone"></i> Call +91 1234567890</p>
+            <p><i class="fas fa-envelope"></i> demo@gmail.com</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-box">
+            <h4>About</h4>
+            <p>Health systems are often bogged down with various technical and non-technical issues that can interfere with our mission to provide state-of-art diagnostic services.</p>
+        </div>
+
+        <div class="footer-box">
+            <h4>Links</h4>
+            <p><a href="/">Home</a></p>
+            <p><a href="/about">About</a></p>
+            <p><a href="/nail">Nail</a></p>
+        </div>
+
+        <div class="footer-box">
+            <h4>Newsletter</h4>
+            <input type="email" placeholder="Enter your email">
+            <button class="btn-subscribe">Subscribe</button>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
